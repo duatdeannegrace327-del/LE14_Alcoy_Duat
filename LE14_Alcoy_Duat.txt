@@ -1,0 +1,62 @@
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    int studentNumber;
+    int addAnother;
+    char studentName[30];
+    char studentSection[30];
+
+    fp = fopen("student_records.txt", "w");
+    if(fp == NULL){
+        printf("\nError. File not found\n");
+        return 1;
+    }
+
+    do{
+        printf("\n------------------------------\n");
+        
+        printf("\nEnter Student Number: ");
+        scanf("%d", &studentNumber);
+        getchar();
+
+        printf("Enter Student Name: ");
+        fgets(studentName, sizeof(studentName), stdin);
+
+        printf("Enter Section: ");
+        fgets(studentSection, sizeof(studentSection), stdin);
+
+        printf("\n------------------------------\n");
+
+        fprintf(fp, "ID Number: %d", studentNumber);
+        fprintf(fp, "\nComplete Name: %s", studentName);
+        fprintf(fp, "Section: %s", studentSection);
+        fprintf(fp,"\n");
+
+        printf("\nRecord added and saved successfully!\n");
+        
+        printf("\nAdd another student?[Enter 1 for Yes, 0 for No]: ");
+        scanf("%d", &addAnother);
+
+        switch (addAnother)
+        {
+        case 0:
+            printf("\nAll student records have been saved\n");
+            break;
+
+        case 1:
+            printf("\nAdding another student...\n");
+            break;
+
+        default:
+            printf("\nError. Invalid choice\n");
+            break;
+        }
+
+    } while (addAnother != 0);
+
+    fclose(fp);
+
+    return 0;
+}
